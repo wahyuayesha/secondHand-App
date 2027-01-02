@@ -16,21 +16,24 @@ class OnboardingPage extends StatefulWidget {
 const _slides = [
   (
     title: 'Identifikasi Produk\ndan Kelengkapan',
-    body: 'Kenali kategori maupun model perangkat mu dan dapatkan estimasi '
+    body:
+        'Kenali kategori maupun model perangkat mu dan dapatkan estimasi '
         'harga dari referensi harga pasar oleh Agen AI',
     button: 'Selanjutnya',
     image: 'assets/images/onboard_1.jpg',
   ),
   (
     title: 'Pencarian Sesuai\nPrioritas',
-    body: 'AI Agent membantu menilai kecocokan barang berdasarkan kebutuhan '
+    body:
+        'AI Agent membantu menilai kecocokan barang berdasarkan kebutuhan '
         'dan prioritasmu, mulai dari fitur hingga kondisi.',
     button: 'Lanjut',
     image: 'assets/images/onboard_2.jpg',
   ),
   (
     title: 'Pendampingan COD\ndengan Agen',
-    body: 'Pastikan barang sesuai deskripsi dan kesepakatan dengan bantuan '
+    body:
+        'Pastikan barang sesuai deskripsi dan kesepakatan dengan bantuan '
         'AI Agent saat bertemu penjual.',
     button: 'Get Started',
     image: 'assets/images/onboard_3.jpg',
@@ -64,7 +67,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: AppColors.black,
         body: Stack(
           children: [
             PageView.builder(
@@ -96,11 +99,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 minimum: const EdgeInsets.only(bottom: 24),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
-                  children: [
-                    _dots(),
-                    const SizedBox(height: 24),
-                    _button(),
-                  ],
+                  children: [_dots(), const SizedBox(height: 24), _button()],
                 ),
               ),
             ),
@@ -119,14 +118,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         Image.asset(slide.image, fit: BoxFit.cover),
         // Gradasi hitam dibuat oleh Flutter, bukan bagian dari gambar
         const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Colors.transparent, Colors.transparent, Colors.black],
-              stops: [0, 0.45, 0.82],
-            ),
-          ),
+          decoration: BoxDecoration(gradient: AppGradients.imageOverlay),
         ),
         SafeArea(
           child: Padding(
@@ -173,7 +165,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           width: active ? 28 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: active ? AppColors.primary : Colors.white38,
+            color: active ? AppColors.primary : AppColors.dotInactive,
             borderRadius: BorderRadius.circular(4),
           ),
         );
@@ -191,9 +183,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         width: double.infinity,
         decoration: BoxDecoration(
           borderRadius: radius,
-          gradient: const LinearGradient(
-            colors: [AppColors.buttonStart, AppColors.buttonEnd],
-          ),
+          gradient: AppGradients.button,
         ),
         child: InkWell(
           borderRadius: radius,

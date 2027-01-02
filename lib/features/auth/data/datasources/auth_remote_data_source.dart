@@ -33,6 +33,14 @@ class AuthRemoteDataSource {
     return UserModel.fromJson(res.data!);
   }
 
+  Future<UserModel> updateMe({String? displayName, String? email}) async {
+    final res = await _dio.patch<Map<String, dynamic>>(
+      '/auth/me',
+      data: {'display_name': ?displayName, 'email': ?email},
+    );
+    return UserModel.fromJson(res.data!);
+  }
+
   Future<void> logout(String refreshToken) =>
       _dio.post('/auth/logout', data: {'refresh_token': refreshToken});
 }

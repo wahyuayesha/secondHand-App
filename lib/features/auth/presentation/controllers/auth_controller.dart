@@ -7,16 +7,24 @@ import '../../domain/usecases/get_session.dart';
 import '../../domain/usecases/login.dart';
 import '../../domain/usecases/logout.dart';
 import '../../domain/usecases/register.dart';
+import '../../domain/usecases/update_profile.dart';
 
 enum AuthStatus { checking, authenticated, unauthenticated, offline }
 
 class AuthController extends GetxController {
-  AuthController(this._login, this._register, this._getSession, this._logout);
+  AuthController(
+    this._login,
+    this._register,
+    this._getSession,
+    this._logout,
+    this._updateProfile,
+  );
 
   final Login _login;
   final Register _register;
   final GetSession _getSession;
   final Logout _logout;
+  final UpdateProfile _updateProfile;
 
   final status = AuthStatus.checking.obs;
   final user = Rxn<User>();
@@ -46,6 +54,17 @@ class AuthController extends GetxController {
   Future<void> register(String email, String password, String name) => _submit(
     () => _register(RegisterParams(email.trim(), password, name.trim())),
   );
+
+  /// Mengembalikan pesan error, atau null kalau berhasil.
+  Future<String?> updateProfile({String? displayName, String? email}) async {
+    final result = await _updateProfile(
+      UpdateProfileParams(displayName: displayName, email: email),
+    );
+    return result.fold((failure) => failure.message, (value) {
+      user.value = value;
+      return null;
+    });
+  }
 
   Future<void> logout() async {
     await _logout(const NoParams());

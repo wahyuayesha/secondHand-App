@@ -1,7 +1,11 @@
 import 'package:equatable/equatable.dart';
 
 class User extends Equatable {
-  const User({required this.id, required this.email, required this.displayName});
+  const User({
+    required this.id,
+    required this.email,
+    required this.displayName,
+  });
 
   final String id;
   final String email;

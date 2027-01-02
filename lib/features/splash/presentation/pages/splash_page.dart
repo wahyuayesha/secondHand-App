@@ -4,6 +4,7 @@ import 'package:loading_animation_widget/loading_animation_widget.dart';
 
 import '../../../../app/routes/app_pages.dart';
 import '../../../auth/presentation/controllers/auth_controller.dart';
+import '../../../../core/constants/app_colors.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -67,12 +68,12 @@ class _SplashPageState extends State<SplashPage> {
                 children: [
                   TextSpan(
                     text: 'id',
-                    style: TextStyle(color: Color(0xFFE50914)),
+                    style: TextStyle(color: AppColors.logoRed),
                   ),
                 ],
               ),
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 34, color: Colors.black),
+              style: TextStyle(fontSize: 34, color: AppColors.black),
             ),
           ),
           Positioned(
@@ -92,8 +93,8 @@ class _SplashPageState extends State<SplashPage> {
                     )
                   : Center(
                       child: LoadingAnimationWidget.twistingDots(
-                        leftDotColor: const Color(0xFFE50914),
-                        rightDotColor: const Color(0xFFE50914),
+                        leftDotColor: AppColors.logoRed,
+                        rightDotColor: AppColors.logoRed,
                         size: 32,
                       ),
                     ),

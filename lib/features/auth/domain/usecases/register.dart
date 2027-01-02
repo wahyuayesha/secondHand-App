@@ -11,8 +11,7 @@ class Register implements UseCase<User, RegisterParams> {
 
   @override
   Future<Either<Failure, User>> call(RegisterParams params) =>
-      _repository.register(
-          params.email, params.password, params.displayName);
+      _repository.register(params.email, params.password, params.displayName);
 }
 
 class RegisterParams {

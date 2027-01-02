@@ -9,6 +9,5 @@ class Logout implements UseCase<Unit, NoParams> {
   final AuthRepository _repository;
 
   @override
-  Future<Either<Failure, Unit>> call(NoParams params) =>
-      _repository.logout();
+  Future<Either<Failure, Unit>> call(NoParams params) => _repository.logout();
 }

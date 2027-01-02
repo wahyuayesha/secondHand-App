@@ -10,8 +10,10 @@ import '../../shared/services/token_storage.dart';
 class InitialBinding extends Bindings {
   @override
   void dependencies() {
-    final storage = Get.put(const TokenStorage(FlutterSecureStorage()),
-        permanent: true);
+    final storage = Get.put(
+      const TokenStorage(FlutterSecureStorage()),
+      permanent: true,
+    );
     Get.put<Dio>(
       createDio(storage, () => Get.find<AuthController>().sessionExpired()),
       permanent: true,

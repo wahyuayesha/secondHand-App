@@ -7,6 +7,7 @@ import '../../domain/usecases/get_session.dart';
 import '../../domain/usecases/login.dart';
 import '../../domain/usecases/logout.dart';
 import '../../domain/usecases/register.dart';
+import '../../domain/usecases/update_profile.dart';
 import '../controllers/auth_controller.dart';
 
 class AuthBinding extends Bindings {
@@ -23,6 +24,7 @@ class AuthBinding extends Bindings {
         Register(repository),
         GetSession(repository),
         Logout(repository),
+        UpdateProfile(repository),
       ),
       permanent: true,
     );
